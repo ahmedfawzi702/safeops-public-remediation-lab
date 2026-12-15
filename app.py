@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 def catalog_payload(stock):
-    items = [item for item in stock if item["quantity"] > 0]
+    items = [item for item in stock if item["quantity"] != 0]
     return {"count": len(items), "items": items}
 
 
